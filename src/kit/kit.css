@@ -111,8 +111,16 @@
   filter: blur(60px);
   opacity: 0.32;
   animation:
-    rise 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards,
+    orb-in 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards,
     orb 16s ease-in-out infinite alternate;
+}
+
+/* Its own entrance: rise animates filter and opacity, which would override the
+   orb's blur and opacity while it runs and show a sharp, solid circle. */
+@keyframes orb-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes aurora {

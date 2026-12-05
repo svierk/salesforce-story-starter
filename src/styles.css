@@ -155,9 +155,14 @@ button {
 
 /* ---------------------------------------------------------------- home */
 
+/* Decoration that reaches past the content (the orbs and their glow) is cut at
+   the window's edge, not at the edge of a centred column. */
+.shell {
+  overflow-x: clip;
+}
+
 .home {
   position: relative;
-  overflow-x: clip;
   max-width: 72rem;
   margin: 0 auto;
   padding: 5rem 1.5rem 6rem;
