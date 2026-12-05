@@ -1,0 +1,81 @@
+name: CI
+
+# Checks formatting, types, the production build and the single-file export on
+# every change, clicks through every story in a real browser and prints them to
+# PDF - with the building blocks of the Salesforce DevOps Starter Kit
+# (https://github.com/svierk/salesforce-devops-starter-kit) for the Node.js
+# setup and the formatting gate.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Least-privilege token: this workflow only reads the repository.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false # the GITHUB_TOKEN is not needed after the checkout - don't leave it in .git/config
+
+      # NODE_VERSION_OVERRIDE is a repository variable; unset it to fall back
+      # to engines.node from package.json, populate it to pin a version
+      # without touching this workflow file.
+      - name: Select Node Version
+        uses: svierk/get-node-version@v1.6.0
+        with:
+          node-version: ${{ vars.NODE_VERSION_OVERRIDE }}
+
+      - name: Install Dependencies
+        run: npm ci
+
+      # Formatting gate only - the Salesforce Code Analyzer has no Salesforce
+      # metadata to look at in the stories.
+      - name: Check Formatting
+        uses: svierk/sfdx-code-review@v1.1.1
+        with:
+          code-analyzer: 'false'
+          prettier: 'true'
+          prettier-command: npm run prettier:verify
+
+      # The export runs the type check and the build first.
+      - name: Build and Export
+        run: npm run export
+
+      # Playwright walks through the stories twice: on the dev server (React
+      # StrictMode surfaces effect bugs) and on the single-file export. Any
+      # error in the browser console fails the run.
+      - name: Install Browser
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-End Tests
+        run: npm run test:e2e
+
+      # Every story as an A4 PDF, in English and German - downloadable from
+      # the run's artifacts.
+      - name: Print PDFs
+        run: npm run pdf && npm run pdf -- --lang de
+
+      - name: Upload PDFs
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: story-pdfs
+          path: export/*.pdf
+          retention-days: 14
+
+      - name: Upload Traces
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

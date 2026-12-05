@@ -1,0 +1,36 @@
+{
+  "name": "salesforce-story-starter",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Starter for interactive explainers, points of view and training modules - for enablement, pitches and bids",
+  "type": "module",
+  "engines": {
+    "node": "26.x.x",
+    "npm": "11.x.x"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host",
+    "export": "npm run build && node scripts/export.mjs",
+    "pdf": "node scripts/pdf.mjs",
+    "typecheck": "tsc -b",
+    "format": "prettier --write \"**/*.{ts,tsx,css,html,json,md,mjs,yml}\"",
+    "prettier:verify": "prettier --list-different \"**/*.{ts,tsx,css,html,json,md,mjs,yml}\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "prettier": "^3.5.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

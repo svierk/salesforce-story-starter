@@ -1,0 +1,153 @@
+/*
+ * Print and PDF (npm run pdf, or the PDF button / Ctrl+P): light paper, every
+ * chapter on a new page, no motion, no navigation. The components show their
+ * final state in print (see usePrinting in src/kit/motion.tsx) - every value
+ * counted up, every step and quiz answer open. Print colours are in theme.css.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  :root {
+    color-scheme: light;
+    font-size: 11pt;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .header,
+  .story-nav,
+  .network,
+  .story-hero-glow,
+  .story-hero-orb,
+  .home-orb,
+  .story-cta,
+  .story-hero-chapters,
+  .quiz-progress,
+  .compare-tabs,
+  .checklist-progress {
+    display: none !important;
+  }
+
+  .story-hero {
+    min-height: auto;
+    padding: 0 0 2rem;
+    border-bottom: 2px solid var(--accent-1);
+  }
+
+  .story-hero-title {
+    font-size: 34pt;
+  }
+
+  .chip {
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+
+  .story-section {
+    padding: 0;
+    break-before: page;
+  }
+
+  .story-title {
+    font-size: 22pt;
+  }
+
+  .story-intro {
+    font-size: 12pt;
+  }
+
+  .part {
+    margin-top: 1.75rem;
+  }
+
+  .card,
+  .stat,
+  .map-tile,
+  .check,
+  .steps-detail,
+  .compare-print-row,
+  .assess-row,
+  .quiz-print > li {
+    break-inside: avoid;
+  }
+
+  .card-inner,
+  .stat,
+  .calc,
+  .calc-result,
+  .assess,
+  .assess-result,
+  .checklist,
+  .check,
+  .quiz,
+  .steps-track button,
+  .steps-detail,
+  .map-tile {
+    background: var(--card) !important;
+    box-shadow: none !important;
+  }
+
+  .quiz {
+    border-color: var(--line);
+  }
+
+  .calc,
+  .assess {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  }
+
+  .steps-track {
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  }
+
+  .map-tile.is-dim {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .story-sources {
+    break-before: page;
+    padding: 0;
+  }
+
+  .story-sources a {
+    color: var(--fg);
+  }
+
+  .story-sources a::after {
+    content: ' - ' attr(href);
+    color: var(--muted);
+    font-size: 8pt;
+    word-break: break-all;
+  }
+
+  .footer {
+    padding: 1rem 0 0;
+  }
+}

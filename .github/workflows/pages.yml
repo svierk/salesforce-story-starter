@@ -1,0 +1,49 @@
+name: Pages
+
+# Publishes the starter as a live demo on GitHub Pages after every push to main.
+# Only for neutral material: a story in a client's brand or with client
+# content stays in a private repository without Pages.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # Node.js from engines.node in package.json, or the NODE_VERSION_OVERRIDE
+      # repository variable - the Salesforce DevOps Starter Kit's building block
+      - name: Select Node Version
+        uses: svierk/get-node-version@v1.6.0
+        with:
+          node-version: ${{ vars.NODE_VERSION_OVERRIDE }}
+      - name: Install Dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: dist
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

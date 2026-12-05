@@ -1,0 +1,73 @@
+/*
+ * Brand theme. Rebrand by changing these tokens and the font - the kit and the
+ * stories use only these variables.
+ *
+ * Font: the starter uses Inter (open licence) from @fontsource-variable/inter,
+ * imported in src/main.tsx. For a brand typeface, install its fontsource
+ * package or put the brand's own web font files into src/brand/fonts/ and add
+ * an @font-face here - check the licence before committing them. Fonts
+ * imported this way are embedded in the single-file export.
+ */
+
+:root {
+  /* surfaces, darkest first */
+  --ink-1000: #06071a;
+  --ink-950: #0b0d24;
+  --ink-900: #141737;
+  /* the brand gradient: three accents */
+  --accent-1: #8b7bff;
+  --accent-2: #38d6f5;
+  --accent-3: #7ef0c4;
+  /* signals */
+  --positive: #5ad68f;
+  --negative: #ff5c7a;
+  --warning: #ffa94d;
+  /* text and lines */
+  --fg: #f6f7fb;
+  --fg-soft: #d8dbe6;
+  --muted: #a3a8bb;
+  --line: rgba(160, 168, 220, 0.18);
+  --card: rgba(20, 23, 55, 0.55);
+  --gradient: linear-gradient(100deg, var(--accent-1) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+  /* glows, as r, g, b of the accents */
+  --glow-1: 139, 123, 255;
+  --glow-2: 56, 214, 245;
+  --glow-3: 126, 240, 196;
+
+  --radius: 1.5rem;
+  --font: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+}
+
+/*
+ * Print and PDF on white paper: the same brand, darker accents for contrast,
+ * light surfaces. "ink" turns light, so text on accents stays dark below.
+ */
+@media print {
+  :root {
+    --ink-1000: #ffffff;
+    --ink-950: #f6f7fb;
+    --ink-900: #eceef6;
+    --accent-1: #5a48e0;
+    --accent-2: #087fa0;
+    --accent-3: #138a66;
+    --positive: #1f8a4c;
+    --negative: #c42a49;
+    --warning: #b9620c;
+    --fg: #10122a;
+    --fg-soft: #2b2e48;
+    --muted: #5b6079;
+    --line: rgba(16, 18, 42, 0.16);
+    --card: #f6f7fb;
+    --glow-1: 90, 72, 224;
+    --glow-2: 8, 127, 160;
+    --glow-3: 19, 138, 102;
+  }
+
+  .tag:not(.is-outline),
+  .steps-track .is-open .steps-num,
+  .assess-levels button[aria-pressed='true'],
+  .check.is-done .check-box {
+    color: #ffffff;
+  }
+}
